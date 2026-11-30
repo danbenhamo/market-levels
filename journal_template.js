@@ -95,6 +95,31 @@ module.exports = function journalHtml(d) {
   });
 
   const monthKey = tr.length ? tr[tr.length - 1].date.slice(0, 7) : new Date().toISOString().slice(0, 7);
+
+  // Prop-firm evaluation block (d.account): balance, end-of-day max-loss floor, target progress, consistency.
+  let evalHtml = '';
+  const A = d.account;
+  if (A) {
+    let bal = A.start, peak = A.start, floor = A.start - A.mll, locked = false;
+    byDay.forEach(g => { bal += g.pnl; if (bal > peak) peak = bal;
+      if (!locked) { if (peak >= A.trail_lock) { floor = A.locked_floor; locked = true; } else floor = Math.max(floor, peak - A.mll); } });
+    const profit = bal - A.start, best = byDay.reduce((m, g) => Math.max(m, g.pnl), 0);
+    const need = Math.max(A.target, best / (A.consistency / 100));
+    const pct = Math.max(0, Math.min(100, (profit / need) * 100));
+    const bestShare = profit > 0 ? Math.round((100 * best) / profit) : 0;
+    const room = bal - floor;
+    const usd = v => '$' + v.toLocaleString('en-US', { maximumFractionDigits: 2 });
+    const cells = [
+      ['יתרה', usd(bal), cls(profit)],
+      ['רווח מתוך היעד', `${money(profit)} / ${usd(need)}`, cls(profit)],
+      ['רצפה (MLL)', usd(floor) + (locked ? ' · ננעלה' : ''), ''],
+      ['מקום עד הרצפה', usd(room), room < 600 ? 'dn' : 'up'],
+      ['היום הכי טוב מתוך הרווח', `${bestShare}% (מותר ${A.consistency}%)`, bestShare > A.consistency ? 'dn' : 'up'],
+      ['ימי מסחר', String(byDay.length), ''],
+    ].map(([k, v, c]) => `<div class="tile"><b>${esc(k)}</b><span class="v ${c}">${t(v)}</span></div>`).join('');
+    const note = need > A.target ? `<p class="evnote">${t('בגלל כלל העקביות היעד עלה ל-' + usd(need) + ' (היום הכי טוב חייב להיות עד ' + A.consistency + '% מהרווח).')}</p>` : '';
+    evalHtml = `<section class="eval"><h2>🏁 ${esc(A.name || 'מבחן')}</h2><div class="bar"><div style="width:${pct.toFixed(1)}%"></div><span>${t(Math.round(pct) + '% מהיעד')}</span></div><div class="tiles ev">${cells}</div>${note}</section>`;
+  }
   const tips = (d.tips || []).length ? `<section class="tips"><h2>🎯 הדגשים למחר</h2><ul>${d.tips.map(x => `<li>${t(x)}</li>`).join('')}</ul></section>` : '';
 
   return `<title>${esc('יומן עסקאות ' + (d.month || ''))}</title>
@@ -122,6 +147,12 @@ tr{break-inside:avoid}
 .side{font-weight:700;font-size:12.5px;white-space:nowrap}.side.long{color:var(--bull)}.side.short{color:var(--bear)}
 .pnl{font-size:13.5px}.note{color:var(--muted);font-size:12px;max-width:190px}
 .tips{border-right:6px solid #6a3fc4}.tips h2{color:#6a3fc4}.tips ul{margin:0;padding-inline-start:20px}
+.eval{border-right:6px solid #0e7c4a}
+.bar{position:relative;height:22px;background:#e9ecf2;border-radius:11px;overflow:hidden;margin:4px 0 8px}
+.bar div{height:100%;background:linear-gradient(90deg,#12a150,#0e7c4a)}
+.bar span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:800;color:#131a26}
+.tiles.ev{grid-template-columns:repeat(3,1fr)}
+.evnote{margin:6px 0 0;font-size:12.5px;color:#a85f00;font-weight:600}
 .calwrap{break-inside:avoid}
 .cal{table-layout:fixed;border-collapse:separate;border-spacing:5px}
 .cal th{background:none;text-align:center;font-size:12.5px}
@@ -136,7 +167,8 @@ tr{break-inside:avoid}
 .foot{font-size:12px;color:var(--muted);text-align:center}
 </style>
 <div class="wrap" dir="rtl" lang="he">
-<header><div class="sub">${t('עודכן ' + (d.updated || ''))} · ${t('MES / MNQ')} · חשבון דמו</div><h1>${esc('יומן עסקאות · ' + (d.month || ''))}</h1></header>
+<header><div class="sub">${t('עודכן ' + (d.updated || ''))} · ${t('MES / MNQ')} · ${esc(d.account_label || 'חשבון דמו')}</div><h1>${esc('יומן עסקאות · ' + (d.month || ''))}</h1></header>
+${evalHtml}
 <section><div class="tiles">${tiles}</div></section>
 <section><h2>📈 רווח מצטבר ורווח יומי</h2>${equitySvg(byDay)}</section>
 <div class="two">
