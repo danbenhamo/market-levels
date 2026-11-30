@@ -101,9 +101,10 @@ module.exports = function journalHtml(d) {
   const A = d.account;
   if (A) {
     let bal = A.start, peak = A.start, floor = A.start - A.mll, locked = false;
-    byDay.forEach(g => { bal += g.pnl; if (bal > peak) peak = bal;
+    const F = d.fees || {}; const feeTot = Object.values(F).reduce((a, b) => a + b, 0);
+    byDay.forEach(g => { bal += g.pnl - (F[g.date] || 0); if (bal > peak) peak = bal;
       if (!locked) { if (peak >= A.trail_lock) { floor = A.locked_floor; locked = true; } else floor = Math.max(floor, peak - A.mll); } });
-    const profit = bal - A.start, best = byDay.reduce((m, g) => Math.max(m, g.pnl), 0);
+    const profit = bal - A.start, best = byDay.reduce((m, g) => Math.max(m, g.pnl - (F[g.date] || 0)), 0);
     const need = Math.max(A.target, best / (A.consistency / 100));
     const pct = Math.max(0, Math.min(100, (profit / need) * 100));
     const bestShare = profit > 0 ? Math.round((100 * best) / profit) : 0;
@@ -115,7 +116,7 @@ module.exports = function journalHtml(d) {
       ['רצפה (MLL)', usd(floor) + (locked ? ' · ננעלה' : ''), ''],
       ['מקום עד הרצפה', usd(room), room < 600 ? 'dn' : 'up'],
       ['היום הכי טוב מתוך הרווח', `${bestShare}% (מותר ${A.consistency}%)`, bestShare > A.consistency ? 'dn' : 'up'],
-      ['ימי מסחר', String(byDay.length), ''],
+      feeTot ? ['עמלות עד היום', usd(feeTot), ''] : ['ימי מסחר', String(byDay.length), ''],
     ].map(([k, v, c]) => `<div class="tile"><b>${esc(k)}</b><span class="v ${c}">${t(v)}</span></div>`).join('');
     const note = need > A.target ? `<p class="evnote">${t('בגלל כלל העקביות היעד עלה ל-' + usd(need) + ' (היום הכי טוב חייב להיות עד ' + A.consistency + '% מהרווח).')}</p>` : '';
     evalHtml = `<section class="eval"><h2>🏁 ${esc(A.name || 'מבחן')}</h2><div class="bar"><div style="width:${pct.toFixed(1)}%"></div><span>${t(Math.round(pct) + '% מהיעד')}</span></div><div class="tiles ev">${cells}</div>${note}</section>`;
