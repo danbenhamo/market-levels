@@ -1,0 +1,56 @@
+{
+ "symbol": "ES",
+ "price": 7350.0,
+ "start_et": "09:30",
+ "levels": [
+  7212.0,
+  7312.0,
+  7384.0,
+  7412.0
+ ],
+ "atr_now_pct": 1.9716952442624411,
+ "replay": {
+  "sessions": 128,
+  "touch_pct": {
+   "7212.0": 12,
+   "7312.0": 63,
+   "7384.0": 66,
+   "7412.0": 44
+  },
+  "first_of": {
+   "up": 7384.0,
+   "down": 7312.0,
+   "up_first_pct": 50,
+   "down_first_pct": 48,
+   "neither_pct": 2
+  },
+  "close_above_start_pct": 48,
+  "close_p10_p50_p90": [
+   7235.94,
+   7347.36,
+   7425.38
+  ]
+ },
+ "montecarlo": {
+  "sessions": 10000,
+  "touch_pct": {
+   "7212.0": 14,
+   "7312.0": 69,
+   "7384.0": 68,
+   "7412.0": 45
+  },
+  "first_of": {
+   "up": 7384.0,
+   "down": 7312.0,
+   "up_first_pct": 52,
+   "down_first_pct": 48,
+   "neither_pct": 0
+  },
+  "close_above_start_pct": 44,
+  "close_p10_p50_p90": [
+   7225.42,
+   7337.12,
+   7451.69
+  ]
+ }
+}
