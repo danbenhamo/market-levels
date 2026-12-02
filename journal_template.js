@@ -52,8 +52,8 @@ function calendarHtml(byDay, month) {
       const dt = new Date(wk); dt.setUTCDate(wk.getUTCDate() + i);
       const inMonth = dt.getUTCMonth() === M - 1, g = map[iso(dt)];
       if (g) { wsum += g.pnl; wdays++; }
-      const k = !inMonth ? 'out' : g ? (g.pnl > 0 ? 'win' : g.pnl < 0 ? 'loss' : 'flat') : 'none';
-      cells += `<td class="cd ${k}"><span class="dn2">${dt.getUTCDate()}</span>` + (g && inMonth
+      const k = g ? (g.pnl > 0 ? 'win' : g.pnl < 0 ? 'loss' : 'flat') + (inMonth ? '' : ' prev') : !inMonth ? 'out' : 'none';   // days of the next/previous month that have trades are shown too
+      cells += `<td class="cd ${k}"><span class="dn2">${inMonth ? dt.getUTCDate() : dt.getUTCDate() + '.' + (dt.getUTCMonth() + 1)}</span>` + (g
         ? `<b>${t(money(g.pnl))}</b><small>${g.n} עסקאות</small><small>${t(Math.round(100 * g.w / g.n) + '%')}</small>` : '') + '</td>';
     }
     rows += `<tr><td class="wk"><small>שבוע ${weekNo(wk)}</small><b class="${cls(wsum)}">${t(money(wsum))}</b><span class="dd">${wdays} ימים</span></td>${cells}</tr>`;
@@ -159,7 +159,7 @@ tr{break-inside:avoid}
 .cal th{background:none;text-align:center;font-size:12.5px}
 .cal td{border:none;border-radius:8px;height:68px;text-align:center;vertical-align:middle;padding:4px;position:relative}
 .cal .cd{background:#e9ecf2;color:#131a26}.cal .cd.out{background:#f6f7f9}
-.cal .cd.win{background:#12a150;color:#fff}.cal .cd.loss{background:#d93545;color:#fff}.cal .cd.flat{background:#9aa4b5;color:#fff}
+.cal .cd.win{background:#12a150;color:#fff}.cal .cd.loss{background:#d93545;color:#fff}.cal .cd.flat{background:#9aa4b5;color:#fff}.cal .cd.prev{opacity:.8}
 .cal .cd b{display:block;font-size:15px}.cal .cd small{display:block;font-size:11px;opacity:.92}
 .cal .dn2{position:absolute;top:3px;left:6px;font-size:11px;opacity:.75}
 .cal .wk{background:#16233f;color:#fff;width:92px}.cal .wk small{display:block;font-size:11px;color:#b9c6e4}
