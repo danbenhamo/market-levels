@@ -16,7 +16,9 @@ const GLOSSARY = {
   'Call wall': 'המחיר עם הכי הרבה אופציות קול פתוחות. בדרך כלל התנגדות: השוק נעצר שם בעלייה.',
   'טווח צפוי': 'כמה נקודות השוק צפוי לזוז היום לכל כיוון, לפי מחירי האופציות.',
   'גמא שלילית': 'מצב שבו תנועות נעשות חדות יותר, כי הסוחרים הגדולים נאלצים לרדוף אחרי המחיר.',
-  'VIX': 'מדד הפחד. מתחת ל-15 שקט, 15–25 עצבני, מעל 30 פאניקה.',
+  'גמא חיובית': 'מצב שבו עושי השוק קונים בירידות ומוכרים בעליות, ולכן הם בולמים תנועות. השוק נוטה לנוע בטווח, והקירות מחזיקים טוב יותר.',
+  'נקודת גמא אפס': 'המחיר שבו הגמא מתחלפת מחיובית לשלילית. מעליו השוק בדרך כלל רגוע יותר, ומתחתיו תנועות חדות יותר.',
+  'VIX': 'מדד הפחד. מתחת ל-15 שקט, 15–25 עצבני, מעל 30 פאניקה. VIX חלקי 16 נותן בערך את התנועה היומית הצפויה באחוזים.',
 };
 
 const CSS = `
@@ -38,6 +40,11 @@ h2{margin:0 0 6px;font-size:18px;font-weight:800}
 .coach{border:2px solid #7a4cc2;background:#f3edfc}
 .coach h2{color:#5a2ea6;font-size:16px;margin-bottom:2px}
 .coach ul{font-size:15px;gap:2px}
+.impact{border:2px solid #c27a1a;background:#fff6e8}
+.impact h2{color:#9a5a00;font-size:16px;margin-bottom:2px}
+.impact h2{font-size:18px}
+.impact ul{font-size:15px;gap:10px}
+.impact .act{display:block;font-weight:600;color:#1f3b8a}
 .inst{border-radius:14px;border:3px solid;background:var(--card);overflow:hidden;break-inside:avoid}
 .inst.es{border-color:var(--es)} .inst.nq{border-color:var(--nq)}
 .ihead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;color:#fff}
@@ -90,6 +97,7 @@ module.exports = function briefHtml(d) {
   const tagOf = g => g === 'ES' ? '<span class="tag es">ES</span>' : g === 'NQ' ? '<span class="tag nq">NQ</span>' : '<span class="tag both">שניהם</span>';
   const drivers = (d.drivers || []).map(x => typeof x === 'string' ? `<li>${t(x)}</li>` : `<li>${tagOf(x.tag)}${t(x.text)}</li>`).join('');
   const sched = (d.schedule || []).map(r => `<tr class="${r.key ? 'key' : ''}"><td class="time">${t(r.time)}</td><td><b>${t(r.event)}</b>${r.why ? ` · ${t(r.why)}` : ''}</td></tr>`).join('');
+  const impact = (d.impact || []).slice(0, 4).map(x => typeof x === 'string' ? `<li>${t(x)}</li>` : `<li><b>${t(x.cond)}</b> · ${t(x.means)}${x.action ? `<span class="act">👈 מה אתה עושה: ${t(x.action)}</span>` : ''}</li>`).join('');
   const terms = (d.glossary || Object.keys(GLOSSARY)).filter(k => GLOSSARY[k]).map(k => `<div><b>${t(k)}:</b> ${t(GLOSSARY[k])}</div>`).join('');
   return `<title>${esc(d.title || 'תדריך בוקר NQ / ES')}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800&display=swap">
@@ -105,9 +113,14 @@ module.exports = function briefHtml(d) {
   ${instPanel('NQ', 'חוזה נאסד"ק 100', d.nq)}
   <div class="card"><h2>מה מזיז את השוק</h2><ul>${drivers}</ul></div>
   <div class="card"><h2>לוח זמנים היום (שעון ישראל)</h2><table><tbody>${sched}</tbody></table></div>
-  ${terms ? `<div class="card"><h2>מילון קצר</h2><div class="gl">${terms}</div></div>` : ''}
+  ${impact ? '' : (terms ? `<div class="card"><h2>מילון קצר</h2><div class="gl">${terms}</div></div>` : '')}
   <div class="foot">${d.link ? `הדוח המלא: ${esc(d.link)} · ` : ''}ניתוח כללי, לא ייעוץ השקעות.</div>
 </div>
+${impact ? `<div class="page">
+  <div class="card impact"><h2>מה זה אומר למסחר שלך היום</h2><ul>${impact}</ul></div>
+  ${terms ? `<div class="card"><h2>מילון קצר</h2><div class="gl">${terms}</div></div>` : ''}
+  <div class="foot">ניתוח כללי, לא ייעוץ השקעות.</div>
+</div>` : ''}
 </div>`;
 };
 module.exports.t = t;
