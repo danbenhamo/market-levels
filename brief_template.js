@@ -97,7 +97,7 @@ module.exports = function briefHtml(d) {
   const tagOf = g => g === 'ES' ? '<span class="tag es">ES</span>' : g === 'NQ' ? '<span class="tag nq">NQ</span>' : '<span class="tag both">שניהם</span>';
   const drivers = (d.drivers || []).map(x => typeof x === 'string' ? `<li>${t(x)}</li>` : `<li>${tagOf(x.tag)}${t(x.text)}</li>`).join('');
   const sched = (d.schedule || []).map(r => `<tr class="${r.key ? 'key' : ''}"><td class="time">${t(r.time)}</td><td><b>${t(r.event)}</b>${r.why ? ` · ${t(r.why)}` : ''}</td></tr>`).join('');
-  const impact = (d.impact || []).slice(0, 4).map(x => typeof x === 'string' ? `<li>${t(x)}</li>` : `<li><b>${t(x.cond)}</b> · ${t(x.means)}${x.action ? `<span class="act">👈 מה אתה עושה: ${t(x.action)}</span>` : ''}</li>`).join('');
+  const impact = (d.impact || []).slice(0, 5).map(x => typeof x === 'string' ? `<li>${t(x)}</li>` : `<li><b>${t(x.cond)}</b> · ${t(x.means)}${x.action ? `<span class="act">👈 מה אתה עושה: ${t(x.action)}</span>` : ''}</li>`).join('');
   const terms = (d.glossary || Object.keys(GLOSSARY)).filter(k => GLOSSARY[k]).map(k => `<div><b>${t(k)}:</b> ${t(GLOSSARY[k])}</div>`).join('');
   return `<title>${esc(d.title || 'תדריך בוקר NQ / ES')}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800&display=swap">
