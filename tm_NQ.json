@@ -1,0 +1,56 @@
+{
+ "symbol": "NQ",
+ "price": 26010.0,
+ "start_et": "09:30",
+ "levels": [
+  25735.0,
+  25910.0,
+  26270.0,
+  26608.0
+ ],
+ "atr_now_pct": 2.729511818032345,
+ "replay": {
+  "sessions": 138,
+  "touch_pct": {
+   "25735.0": 45,
+   "25910.0": 78,
+   "26270.0": 44,
+   "26608.0": 7
+  },
+  "first_of": {
+   "up": 26270.0,
+   "down": 25910.0,
+   "up_first_pct": 22,
+   "down_first_pct": 75,
+   "neither_pct": 3
+  },
+  "close_above_start_pct": 44,
+  "close_p10_p50_p90": [
+   25465.39,
+   25960.87,
+   26428.75
+  ]
+ },
+ "montecarlo": {
+  "sessions": 10000,
+  "touch_pct": {
+   "25735.0": 51,
+   "25910.0": 82,
+   "26270.0": 49,
+   "26608.0": 11
+  },
+  "first_of": {
+   "up": 26270.0,
+   "down": 25910.0,
+   "up_first_pct": 26,
+   "down_first_pct": 74,
+   "neither_pct": 0
+  },
+  "close_above_start_pct": 46,
+  "close_p10_p50_p90": [
+   25461.95,
+   25966.85,
+   26481.27
+  ]
+ }
+}
