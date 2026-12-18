@@ -3,16 +3,16 @@
   "oi_date": "2026-12-17",
   "source": "Databento OPRA open interest; futures level = strike + basis",
   "ES": {
-    "put_wall": 7071.15,
-    "call_wall": 7321.15,
-    "put_2": 7171.15,
-    "call_2": 7471.15,
+    "put_wall": 7066.5,
+    "call_wall": 7316.5,
+    "put_2": 7166.5,
+    "call_2": 7466.5,
     "index_put_wall": 7000.0,
     "index_call_wall": 7250.0,
     "put_wall_oi": 463406,
     "call_wall_oi": 66127,
     "pc_oi_ratio": 1.08,
-    "basis": 71.15,
+    "basis": 66.5,
     "index_spot": 7161.0
   },
   "NQ": {
