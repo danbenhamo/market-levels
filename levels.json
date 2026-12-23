@@ -1,31 +1,31 @@
 {
-  "date": "2026-12-22",
-  "oi_date": "2026-12-21",
+  "date": "2026-12-23",
+  "oi_date": "2026-12-22",
   "source": "Databento OPRA open interest; futures level = strike + basis",
   "ES": {
-    "put_wall": 7316.0,
-    "call_wall": 7466.0,
-    "put_2": 7066.0,
-    "call_2": 7666.0,
+    "put_wall": 7318.0,
+    "call_wall": 7468.0,
+    "put_2": 7068.0,
+    "call_2": 7568.0,
     "index_put_wall": 7250.0,
     "index_call_wall": 7400.0,
-    "put_wall_oi": 41596,
-    "call_wall_oi": 25413,
-    "pc_oi_ratio": 0.82,
-    "basis": 66.0,
-    "index_spot": 7342.0
+    "put_wall_oi": 44183,
+    "call_wall_oi": 31053,
+    "pc_oi_ratio": 0.97,
+    "basis": 68.0,
+    "index_spot": 7296.0
   },
   "NQ": {
-    "put_wall": 27790.0,
-    "call_wall": 28790.0,
-    "put_2": 26890.0,
-    "call_2": 28490.0,
-    "index_put_wall": 27500.0,
-    "index_call_wall": 28500.0,
-    "put_wall_oi": 264,
-    "call_wall_oi": 457,
-    "pc_oi_ratio": 0.6,
-    "basis": 290.0,
-    "index_spot": 27763.0
+    "put_wall": 26895.0,
+    "call_wall": 27795.0,
+    "put_2": 26495.0,
+    "call_2": 28395.0,
+    "index_put_wall": 26600.0,
+    "index_call_wall": 27500.0,
+    "put_wall_oi": 498,
+    "call_wall_oi": 535,
+    "pc_oi_ratio": 0.77,
+    "basis": 295.0,
+    "index_spot": 27375.0
   }
 }
