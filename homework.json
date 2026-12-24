@@ -1,118 +1,118 @@
 {
- "date": "2026-12-23",
- "data_until_utc": "2026-12-22 22:44",
+ "date": "2026-12-24",
+ "data_until_utc": "2026-12-23 22:44",
  "note": "Futures prices. Base rates are history, not a forecast.",
  "ES": {
   "prev_rth": {
-   "date": "2026-12-22",
-   "open": 7388.75,
-   "high": 7389.75,
-   "low": 7344.25,
-   "close": 7386.0,
-   "vwap": 7371.94,
-   "poc": 7373.75,
-   "vah": 7386.25,
-   "val": 7366.0,
-   "ib_high": 7389.25,
-   "ib_low": 7357.0,
-   "range": 45.5
+   "date": "2026-12-23",
+   "open": 7383.0,
+   "high": 7446.25,
+   "low": 7366.5,
+   "close": 7442.25,
+   "vwap": 7410.97,
+   "poc": 7427.0,
+   "vah": 7446.25,
+   "val": 7396.5,
+   "ib_high": 7413.75,
+   "ib_low": 7366.5,
+   "range": 79.75
   },
   "overnight": {
-   "high": 7391.75,
-   "low": 7383.25,
-   "last": 7390.75,
-   "last_bar_utc": "2026-12-22 21:59"
+   "high": 7455.0,
+   "low": 7441.75,
+   "last": 7453.25,
+   "last_bar_utc": "2026-12-23 21:59"
   },
-  "week_high": 7434.5,
+  "week_high": 7455.0,
   "week_low": 7344.25,
-  "month_high": 7438.25,
+  "month_high": 7464.5,
   "month_low": 6862.25,
-  "atr14": 135.39,
-  "avg_range_20d": 111.17,
+  "atr14": 134.79,
+  "avg_range_20d": 113.25,
   "base_rates": [
    {
     "condition": "all days (10y)",
-    "days": 3151,
+    "days": 3152,
     "next_up_pct": 55,
     "next_breaks_high_pct": 55,
     "next_breaks_low_pct": 45,
     "next_avg_range_pct": 1.22,
-    "next_avg_change_pct": 0.04
+    "next_avg_change_pct": 0.05
    },
    {
-    "condition": "after a -0.5%..+0.5% day (yesterday -0.48%)",
-    "days": 1793,
-    "next_up_pct": 55,
-    "next_breaks_high_pct": 59,
-    "next_breaks_low_pct": 52,
-    "next_avg_range_pct": 0.99,
-    "next_avg_change_pct": 0.04
+    "condition": "after a +0.5%..+2% day (yesterday +0.84%)",
+    "days": 690,
+    "next_up_pct": 56,
+    "next_breaks_high_pct": 71,
+    "next_breaks_low_pct": 17,
+    "next_avg_range_pct": 1.2,
+    "next_avg_change_pct": 0.03
    },
    {
-    "condition": "after 1 down day(s) in a row",
-    "days": 802,
-    "next_up_pct": 57,
-    "next_breaks_high_pct": 38,
-    "next_breaks_low_pct": 62,
-    "next_avg_range_pct": 1.27,
-    "next_avg_change_pct": 0.07
+    "condition": "after 1 up day(s) in a row",
+    "days": 807,
+    "next_up_pct": 51,
+    "next_breaks_high_pct": 68,
+    "next_breaks_low_pct": 33,
+    "next_avg_range_pct": 1.22,
+    "next_avg_change_pct": -0.02
    }
   ]
  },
  "NQ": {
   "prev_rth": {
-   "date": "2026-12-22",
-   "open": 27858.5,
-   "high": 27861.5,
-   "low": 27577.75,
-   "close": 27823.0,
-   "vwap": 27733.36,
-   "poc": 27752.0,
-   "vah": 27803.5,
-   "val": 27675.75,
-   "ib_high": 27861.5,
-   "ib_low": 27666.0,
-   "range": 283.75
+   "date": "2026-12-23",
+   "open": 27768.25,
+   "high": 28165.75,
+   "low": 27701.0,
+   "close": 28143.25,
+   "vwap": 27965.63,
+   "poc": 27922.0,
+   "vah": 28051.25,
+   "val": 27847.0,
+   "ib_high": 28004.5,
+   "ib_low": 27701.0,
+   "range": 464.75
   },
   "overnight": {
-   "high": 27890.0,
-   "low": 27807.75,
-   "last": 27882.25,
-   "last_bar_utc": "2026-12-22 21:59"
+   "high": 28205.0,
+   "low": 28139.5,
+   "last": 28198.5,
+   "last_bar_utc": "2026-12-23 21:59"
   },
   "week_high": 28342.25,
   "week_low": 27577.75,
   "month_high": 28342.25,
   "month_low": 25550.0,
-  "atr14": 697.02,
-  "avg_range_20d": 613.59,
+  "atr14": 693.93,
+  "avg_range_20d": 628.74,
   "base_rates": [
    {
     "condition": "all days (10y)",
-    "days": 3151,
+    "days": 3152,
     "next_up_pct": 56,
     "next_breaks_high_pct": 56,
     "next_breaks_low_pct": 44,
     "next_avg_range_pct": 1.63,
-    "next_avg_change_pct": 0.06
+    "next_avg_change_pct": 0.07
    },
    {
-    "condition": "after a -2%..-0.5% day (yesterday -1.35%)",
-    "days": 568,
-    "next_up_pct": 57,
-    "next_breaks_high_pct": 25,
-    "next_breaks_low_pct": 60,
-    "next_avg_range_pct": 1.85,
-    "next_avg_change_pct": 0.14
+    "condition": "after a +0.5%..+2% day (yesterday +1.16%)",
+    "days": 789,
+    "next_up_pct": 54,
+    "next_breaks_high_pct": 75,
+    "next_breaks_low_pct": 22,
+    "next_avg_range_pct": 1.53,
+    "next_avg_change_pct": -0.01
    },
    {
-    "condition": "after 1 down day(s) in a row",
-    "days": 796,
-    "next_up_pct": 57,
-    "next_breaks_high_pct": 37,
-    "next_breaks_low_pct": 62,
-    "next_avg_range_pct": 1.72,
-    "next_avg_change_pct": 0.11
+    "condition": "after 1 up day(s) in a row",
+    "days": 798,
+    "next_up_pct": 54,
+    "next_breaks_high_pct": 68,
+    "next_breaks_low_pct": 31,
+    "next_avg_range_pct": 1.63,
+    "next_avg_change_pct": -0.01
    }
   ]
  }
