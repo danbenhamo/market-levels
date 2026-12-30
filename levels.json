@@ -16,16 +16,16 @@
     "index_spot": 7404.65
   },
   "NQ": {
-    "put_wall": 27765.23,
-    "call_wall": 28665.23,
-    "put_2": 26865.23,
-    "call_2": 28765.23,
+    "put_wall": 27761.1,
+    "call_wall": 28661.1,
+    "put_2": 26861.1,
+    "call_2": 28761.1,
     "index_put_wall": 27500.0,
     "index_call_wall": 28400.0,
     "put_wall_oi": 364,
     "call_wall_oi": 481,
     "pc_oi_ratio": 0.68,
-    "basis": 265.23,
+    "basis": 261.1,
     "index_spot": 27869.5
   }
 }
