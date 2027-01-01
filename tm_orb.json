@@ -1,42 +1,42 @@
 {
  "ES": {
   "15m": {
-   "sessions": 147,
-   "first_break_up_pct": 54,
+   "sessions": 148,
+   "first_break_up_pct": 53,
    "first_break_down_pct": 46,
    "no_break_pct": 1,
-   "both_sides_pct": 54,
+   "both_sides_pct": 53,
    "close_beyond_after_up_break_pct": 51,
-   "close_beyond_after_down_break_pct": 64
+   "close_beyond_after_down_break_pct": 65
   },
   "60m": {
-   "sessions": 147,
+   "sessions": 148,
    "first_break_up_pct": 47,
    "first_break_down_pct": 48,
    "no_break_pct": 5,
    "both_sides_pct": 20,
    "close_beyond_after_up_break_pct": 48,
-   "close_beyond_after_down_break_pct": 57
+   "close_beyond_after_down_break_pct": 58
   }
  },
  "NQ": {
   "15m": {
-   "sessions": 147,
-   "first_break_up_pct": 59,
+   "sessions": 148,
+   "first_break_up_pct": 58,
    "first_break_down_pct": 41,
    "no_break_pct": 1,
    "both_sides_pct": 53,
    "close_beyond_after_up_break_pct": 43,
-   "close_beyond_after_down_break_pct": 48
+   "close_beyond_after_down_break_pct": 49
   },
   "60m": {
-   "sessions": 147,
+   "sessions": 148,
    "first_break_up_pct": 47,
    "first_break_down_pct": 44,
-   "no_break_pct": 10,
+   "no_break_pct": 9,
    "both_sides_pct": 12,
    "close_beyond_after_up_break_pct": 52,
-   "close_beyond_after_down_break_pct": 45
+   "close_beyond_after_down_break_pct": 46
   }
  }
 }
